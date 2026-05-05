@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harvest UN — AI Impact Venture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green:   #0C2614;
+      --green-2: #163820;
+      --green-3: #1E4D2B;
+      --gold:    #C9A84C;
+      --gold-lt: #E0C06A;
+      --cream:   #F5F1E8;
+      --cream-2: #EAE4D5;
+      --navy:    #0D1F44;
+      --serif:   'Playfair Display', Georgia, serif;
+      --sans:    'Inter', system-ui, sans-serif;
+      --ease:    cubic-bezier(0.22,1,0.36,1);
+      --mw:      1080px;
+      --pad:     clamp(20px,5vw,60px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--green);
+      color: var(--cream);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display:block; max-width:100%; }
+    a   { color:inherit; text-decoration:none; }
+
+    .wrap {
+      max-width: var(--mw);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    /* ── fade-in on scroll ── */
+    .fade {
+      opacity:0;
+      transform:translateY(22px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .fade.in { opacity:1; transform:none; }
+
+    /* ══════════ NAV ══════════ */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--pad);
+      transition: background .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    nav.solid {
+      background: rgba(12,38,20,.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(201,168,76,.12);
+    }
+    .nav-logo img { height:34px; width:auto; }
+    .nav-links {
+      display:flex; gap:32px; align-items:center; list-style:none;
+    }
+    .nav-links a {
+      font-size:12px; font-weight:500; letter-spacing:.08em;
+      text-transform:uppercase; color:rgba(245,241,232,.6);
+      transition:color .25s;
+    }
+    .nav-links a:hover { color:var(--gold); }
+    .burger {
+      display:none; flex-direction:column; gap:5px;
+      background:none; border:none; cursor:pointer; padding:4px;
+    }
+    .burger span {
+      display:block; width:22px; height:1.5px; background:var(--cream);
+      transition:.3s;
+    }
+    .mob-menu {
+      display:none; position:fixed; inset:0; background:var(--green);
+      z-index:99; flex-direction:column; align-items:center;
+      justify-content:center; gap:36px;
+    }
+    .mob-menu.open { display:flex; }
+    .mob-menu a {
+      font-family:var(--serif); font-size:28px;
+      color:var(--cream); transition:color .2s;
+    }
+    .mob-menu a:hover { color:var(--gold); }
+    .mob-close {
+      position:absolute; top:20px; right:24px; font-size:28px;
+      background:none; border:none; color:var(--cream); cursor:pointer;
+    }
+
+    /* ══════════ HERO ══════════ */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding: 100px var(--pad) 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* dot grid */
+    #hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background-image: radial-gradient(rgba(201,168,76,.10) 1px, transparent 1px);
+      background-size: 30px 30px;
+      pointer-events:none;
+    }
+    /* green glow */
+    #hero::after {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse 55% 65% at 65% 45%, rgba(30,77,43,.5) 0%, transparent 70%);
+      pointer-events:none;
+    }
+    .hero-text { position:relative; z-index:1; }
+    .hero-founder-tag {
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:11px; font-weight:600; letter-spacing:.16em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:28px;
+    }
+    .hero-founder-tag::before {
+      content:''; display:block; width:24px; height:1px; background:var(--gold);
+    }
+    h1 {
+      font-family:var(--serif);
+      font-size: clamp(32px,4.5vw,58px);
+      font-weight:500; line-height:1.12;
+      letter-spacing:-.02em;
+      color:var(--cream);
+      margin-bottom:22px;
+    }
+    h1 em { font-style:italic; color:var(--gold); }
+    .hero-sub {
+      font-size:clamp(14px,1.3vw,16px);
+      font-weight:300; line-height:1.8;
+      color:rgba(245,241,232,.68);
+      max-width:460px;
+      margin-bottom:36px;
+    }
+    .hero-anchor {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; font-weight:500; letter-spacing:.1em;
+      text-transform:uppercase; color:rgba(245,241,232,.5);
+      border-bottom:1px solid rgba(245,241,232,.2);
+      padding-bottom:2px;
+      transition:color .25s, border-color .25s;
+    }
+    .hero-anchor:hover { color:var(--gold); border-color:var(--gold); }
+
+    .hero-visual {
+      position:relative; z-index:1;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .logo-frame {
+      position:relative;
+      width: clamp(220px,28vw,340px);
+    }
+    .logo-frame img { width:100%; filter: drop-shadow(0 20px 50px rgba(0,0,0,.5)); }
+    /* orbit ring */
+    .logo-frame::after {
+      content:'';
+      position:absolute; inset:-10%; border-radius:50%;
+      border:1px solid rgba(201,168,76,.18);
+      animation: orbit 35s linear infinite;
+    }
+    @keyframes orbit { to { transform:rotate(360deg); } }
+
+    /* score card decoration */
+    .score-card {
+      position:absolute;
+      background:rgba(13,31,68,.85);
+      border:1px solid rgba(201,168,76,.25);
+      backdrop-filter:blur(8px);
+      border-radius:6px;
+      padding:12px 16px;
+      font-size:11px;
+    }
+    .score-card.top-right {
+      top:-16px; right:-24px;
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .score-card.bottom-left {
+      bottom:-16px; left:-24px;
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .sc-label {
+      font-size:9px; font-weight:600; letter-spacing:.12em;
+      text-transform:uppercase; color:rgba(201,168,76,.65);
+    }
+    .sc-value {
+      font-family:var(--serif); font-size:20px; font-weight:500; color:var(--gold);
+      line-height:1;
+    }
+    .sc-sub {
+      font-size:9px; color:rgba(245,241,232,.4); letter-spacing:.06em;
+    }
+    .sc-bar {
+      display:flex; gap:3px; margin-top:2px;
+    }
+    .sc-bar span {
+      display:block; width:8px; height:4px; border-radius:1px;
+      background:rgba(201,168,76,.2);
+    }
+    .sc-bar span.on { background:var(--gold); }
+
+    /* ══════════ SHARED SECTION HEADER ══════════ */
+    .eyebrow {
+      font-size:10px; font-weight:600; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--gold);
+      margin-bottom:14px;
+    }
+    h2 {
+      font-family:var(--serif);
+      font-size:clamp(24px,3.2vw,40px);
+      font-weight:500; line-height:1.2;
+      color:var(--cream);
+    }
+    .divider {
+      width:40px; height:1px; background:var(--gold); margin:24px 0;
+    }
+
+    /* ══════════ THESIS ══════════ */
+    #thesis {
+      background:var(--green-2);
+      padding: clamp(72px,9vw,120px) var(--pad);
+      position:relative; overflow:hidden;
+    }
+    #thesis::before {
+      content:'';
+      position:absolute; right:-60px; top:-60px;
+      width:400px; height:400px; border-radius:50%;
+      border:1px solid rgba(201,168,76,.07);
+      pointer-events:none;
+    }
+    .thesis-inner {
+      max-width:700px; margin:0 auto; text-align:center;
+    }
+    .thesis-pull {
+      font-family:var(--serif);
+      font-size:clamp(18px,2.5vw,28px);
+      font-style:italic; font-weight:400; line-height:1.5;
+      color:var(--cream); margin:24px 0;
+    }
+    .thesis-pull strong {
+      font-style:normal; font-weight:500; color:var(--gold);
+    }
+    .thesis-body {
+      font-size:15px; font-weight:300; line-height:1.85;
+      color:rgba(245,241,232,.65);
+    }
+    .thesis-body + .thesis-body { margin-top:16px; }
+
+    /* ══════════ HOW IT WORKED ══════════ */
+    #model {
+      background:var(--cream);
+      padding: clamp(72px,9vw,120px) var(--pad);
+    }
+    #model h2, #model .eyebrow { color:var(--green); }
+    #model .eyebrow { color:var(--green-3); }
+    #model .divider { background:var(--gold); }
+
+    .model-layout {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap: clamp(40px,6vw,90px);
+      align-items:start;
+      margin-top:48px;
+    }
+    .steps { display:flex; flex-direction:column; gap:0; }
+    .step {
+      display:grid;
+      grid-template-columns:32px 1fr;
+      gap:16px;
+      padding:22px 0;
+      border-bottom:1px solid rgba(12,38,20,.08);
+    }
+    .step:last-child { border-bottom:none; }
+    .step-num {
+      font-family:var(--serif);
+      font-size:13px; font-weight:500;
+      color:var(--gold); line-height:1.5;
+      padding-top:2px;
+    }
+    .step-title {
+      font-size:14px; font-weight:600;
+      color:var(--green); margin-bottom:5px;
+    }
+    .step-body {
+      font-size:13px; font-weight:300; line-height:1.75;
+      color:rgba(12,38,20,.62);
+    }
+
+    .model-aside { display:flex; flex-direction:column; gap:20px; }
+    .model-card {
+      background:var(--green);
+      border-radius:4px;
+      padding:28px 24px;
+      border-left:3px solid var(--gold);
+    }
+    .model-card-label {
+      font-size:9px; font-weight:600; letter-spacing:.18em;
+      text-transform:uppercase; color:rgba(201,168,76,.7);
+      margin-bottom:10px;
+    }
+    .score-display {
+      display:flex; align-items:flex-end; gap:3px; margin-bottom:10px;
+    }
+    .score-block {
+      flex:1; border-radius:2px; background:rgba(201,168,76,.15);
+      transition:.3s;
+    }
+    .score-block.filled { background:var(--gold); }
+    .score-label {
+      font-size:11px; color:rgba(245,241,232,.45); letter-spacing:.06em;
+    }
+    .example-box {
+      display:grid; grid-template-columns:1fr auto 1fr; gap:8px;
+      align-items:center;
+    }
+    .ex-item {
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:4px; padding:12px 10px; text-align:center;
+    }
+    .ex-item.better { border-color:rgba(201,168,76,.3); background:rgba(201,168,76,.06); }
+    .ex-score {
+      font-family:var(--serif); font-size:18px; font-weight:500; color:var(--gold);
+      line-height:1; margin-bottom:4px;
+    }
+    .ex-name { font-size:10px; color:rgba(245,241,232,.45); letter-spacing:.06em; }
+    .ex-arrow { color:var(--gold); font-size:16px; text-align:center; }
+    .reward-row {
+      display:flex; align-items:center; gap:12px;
+      background:rgba(201,168,76,.06);
+      border:1px solid rgba(201,168,76,.18);
+      border-radius:4px; padding:12px 14px;
+    }
+    .reward-icon { font-size:20px; }
+    .reward-text { font-size:12px; color:rgba(245,241,232,.7); line-height:1.5; }
+    .reward-text strong { color:var(--gold); font-weight:500; }
+
+    /* ══════════ EVOLUTION ══════════ */
+    #evolution {
+      background:var(--green);
+      padding: clamp(72px,9vw,120px) var(--pad);
+      position:relative; overflow:hidden;
+    }
+    #evolution::after {
+      content:'';
+      position:absolute; left:-100px; bottom:-100px;
+      width:500px; height:500px; border-radius:50%;
+      border:1px solid rgba(201,168,76,.05);
+      pointer-events:none;
+    }
+    .evolution-layout {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap: clamp(40px,6vw,90px);
+      align-items:start;
+      margin-top:48px;
+    }
+    .evo-body {
+      font-size:15px; font-weight:300; line-height:1.85;
+      color:rgba(245,241,232,.65);
+    }
+    .evo-body + .evo-body { margin-top:16px; }
+    .evo-pull {
+      font-family:var(--serif);
+      font-size:clamp(16px,1.8vw,20px);
+      font-style:italic;
+      color:rgba(245,241,232,.85);
+      line-height:1.55;
+      border-left:2px solid var(--gold);
+      padding:14px 20px;
+      margin:28px 0;
+    }
+    .evo-milestones {
+      display:flex; flex-direction:column; gap:0;
+    }
+    .evo-item {
+      display:grid;
+      grid-template-columns:56px 1fr;
+      gap:16px;
+      padding:22px 0;
+      border-bottom:1px solid rgba(255,255,255,.05);
+      align-items:start;
+    }
+    .evo-item:last-child { border-bottom:none; }
+    .evo-year {
+      font-size:11px; font-weight:600; letter-spacing:.1em;
+      color:var(--gold); padding-top:2px;
+    }
+    .evo-title {
+      font-size:14px; font-weight:500; color:var(--cream); margin-bottom:4px;
+    }
+    .evo-detail {
+      font-size:13px; font-weight:300; line-height:1.7;
+      color:rgba(245,241,232,.5);
+    }
+
+    /* ══════════ FOUNDER ══════════ */
+    #founder {
+      background:var(--green-2);
+      padding: clamp(72px,9vw,120px) var(--pad);
+    }
+    .founder-layout {
+      display:grid;
+      grid-template-columns:5fr 7fr;
+      gap: clamp(40px,6vw,80px);
+      align-items:start;
+    }
+    .founder-photo-wrap { position:relative; }
+    .founder-photo-wrap img {
+      width:100%;
+      aspect-ratio:3/4;
+      object-fit:cover;
+      object-position:top center;
+      border-radius:3px;
+      filter:grayscale(12%);
+    }
+    .founder-tag {
+      position:absolute; bottom:0; left:0; right:0;
+      background:var(--navy);
+      padding:12px 16px;
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .founder-tag-name {
+      font-size:13px; font-weight:500; color:var(--cream); letter-spacing:.03em;
+    }
+    .founder-tag-role {
+      font-size:10px; font-weight:500; letter-spacing:.12em;
+      text-transform:uppercase; color:rgba(201,168,76,.7);
+    }
+    .founder-text {}
+    .founder-text h2 { margin-bottom:6px; }
+    .founder-text .divider { margin:20px 0; }
+    .founder-bio {
+      font-size:15px; font-weight:300; line-height:1.85;
+      color:rgba(245,241,232,.68);
+      margin-bottom:16px;
+    }
+    .founder-pull {
+      font-family:var(--serif);
+      font-size:clamp(16px,1.8vw,20px);
+      font-style:italic; line-height:1.55;
+      color:rgba(245,241,232,.85);
+      border-left:2px solid var(--gold);
+      padding:14px 20px; margin:24px 0;
+    }
+    .founder-focus {
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:24px;
+    }
+    .focus-tag {
+      font-size:11px; font-weight:500; letter-spacing:.05em;
+      padding:6px 14px;
+      border:1px solid rgba(201,168,76,.25);
+      border-radius:2px;
+      color:rgba(245,241,232,.6);
+    }
+
+    /* ══════════ FOOTER ══════════ */
+    footer {
+      background:#071510;
+      border-top:1px solid rgba(201,168,76,.1);
+      padding:48px var(--pad) 36px;
+      text-align:center;
+    }
+    footer img { height:40px; width:auto; margin:0 auto 20px; }
+    .footer-name {
+      font-family:var(--serif); font-size:14px; font-weight:400;
+      color:rgba(245,241,232,.45); margin-bottom:6px;
+    }
+    .footer-desc {
+      font-size:11px; font-weight:500; letter-spacing:.12em;
+      text-transform:uppercase; color:rgba(201,168,76,.4);
+      margin-bottom:28px;
+    }
+    .footer-copy {
+      font-size:11px; color:rgba(245,241,232,.2);
+    }
+
+    /* ══════════ RESPONSIVE ══════════ */
+    @media (max-width:900px) {
+      #hero            { grid-template-columns:1fr; min-height:auto; padding-top:100px; }
+      .hero-visual     { display:none; }
+      .model-layout    { grid-template-columns:1fr; }
+      .evolution-layout{ grid-template-columns:1fr; }
+      .founder-layout  { grid-template-columns:1fr; }
+      .founder-photo-wrap { max-width:340px; }
+    }
+    @media (max-width:640px) {
+      .nav-links { display:none; }
+      .burger    { display:flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <img src="harvest-un-logo.png" alt="Harvest UN"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#thesis">Story</a></li>
+    <li><a href="#model">Model</a></li>
+    <li><a href="#evolution">Evolution</a></li>
+    <li><a href="#founder">Founder</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">&#x2715;</button>
+  <a href="#thesis"    onclick="closeMob()">Story</a>
+  <a href="#model"     onclick="closeMob()">Model</a>
+  <a href="#evolution" onclick="closeMob()">Evolution</a>
+  <a href="#founder"   onclick="closeMob()">Founder</a>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-founder-tag fade in">Founded by Justin DeGraff &mdash; 2019</div>
+    <h1 class="fade in" style="transition-delay:.05s">
+      AI incentives for a more<br/>
+      <em>sustainable</em> consumer economy.
+    </h1>
+    <p class="hero-sub fade in" style="transition-delay:.1s">
+      Harvest UN began as an Amazon-linked AI pilot that helped shoppers find better sustainable alternatives faster — and made those choices financially worth repeating. It later evolved into private impact intelligence infrastructure, partnered with the United Nations around global measurement and SDG-aligned evaluation.
+    </p>
+    <a href="#thesis" class="hero-anchor fade in" style="transition-delay:.15s">
+      Read the story ↓
+    </a>
+  </div>
+
+  <div class="hero-visual fade in" style="transition-delay:.1s">
+    <div class="logo-frame">
+      <!-- score card: top right -->
+      <div class="score-card top-right">
+        <div class="sc-label">Sustainability Score</div>
+        <div class="sc-value">4.2</div>
+        <div class="sc-bar">
+          <span class="on"></span><span class="on"></span>
+          <span class="on"></span><span class="on"></span>
+          <span></span>
+        </div>
+        <div class="sc-sub">↑ Better choice available</div>
+      </div>
+
+      <img src="harvest-un-logo.png" alt="Harvest UN"/>
+
+      <!-- score card: bottom left -->
+      <div class="score-card bottom-left">
+        <div class="sc-label">Impact Logged</div>
+        <div class="sc-value">UN</div>
+        <div class="sc-sub">SDG-aligned evaluation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ THESIS ═══════════ -->
+<section id="thesis">
+  <div class="wrap">
+    <div class="thesis-inner">
+      <div class="eyebrow fade">The Thesis</div>
+      <h2 class="fade" style="color:var(--cream); font-size:clamp(24px,3.2vw,38px);">
+        The problem was never that people didn&rsquo;t care.
+      </h2>
+      <div class="divider fade" style="margin:24px auto;"></div>
+      <p class="thesis-body fade">
+        The problem was that sustainable choices were often expensive, inconvenient, and difficult to compare. Harvest UN&rsquo;s early thesis was simple: do not ask consumers to swim upstream. Redirect the stream they are already in. If people were already shopping, make better choices easier to find, easier to trust, and financially rewarding.
+      </p>
+      <p class="thesis-pull fade">
+        &ldquo;It was expensive and inconvenient to be green. Harvest UN was built around the <strong>opposite idea</strong>: make the better choice obvious, comparable, and rewarded.&rdquo;
+      </p>
+      <p class="thesis-body fade">
+        The product discovery layer saved consumers time. The rewards layer saved them money. We were not trying to change how people shopped. We were changing what the system rewarded.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW THE MODEL WORKED ═══════════ -->
+<section id="model">
+  <div class="wrap">
+    <div class="eyebrow fade">How It Worked</div>
+    <h2 class="fade" style="color:var(--green);">The Original Model</h2>
+    <div class="divider fade"></div>
+    <p class="fade" style="font-size:13px; font-weight:500; letter-spacing:.06em; color:var(--green-3); margin-bottom:40px; text-transform:uppercase;">
+      Discovery saved time &nbsp;&middot;&nbsp; Rewards saved money &nbsp;&middot;&nbsp; Measurement made the behavior repeatable
+    </p>
+
+    <div class="model-layout">
+      <!-- Left: Steps -->
+      <div class="steps fade">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Shopper views a product</div>
+            <p class="step-body">A shopper views a product in an Amazon-linked or e-commerce flow. The Harvest UN layer activates — no change to how they were already shopping.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">AI assigns a sustainability score</div>
+            <p class="step-body">An AI model scores the product 1&ndash;5, drawing on environmental, supply chain, and material attributes. The score surfaces instantly, in context.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Better alternatives surface automatically</div>
+            <p class="step-body">The system surfaces comparable products with higher scores, similar quality, and equal or better pricing — without the shopper having to search. Rather than labeling something &ldquo;sustainable,&rdquo; it shows a higher-scoring alternative side by side. Discovery happened automatically. That saved time.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">The shopper&rsquo;s score improves</div>
+            <p class="step-body">If the shopper chose the better option, their personal sustainability score improved. Decisions became trackable — a behavior-linked measure that reflected actual purchasing choices over time.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">05</div>
+          <div>
+            <div class="step-title">Personalized rewards convert choices into savings</div>
+            <p class="step-body">Buying behavior informed personalized rewards — discounts, incentives, and loyalty credit from higher-scoring brands. Sustainable decisions became financially worth repeating. That saved money.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual cards -->
+      <div class="model-aside fade" style="transition-delay:.1s">
+        <!-- Score comparison card -->
+        <div class="model-card">
+          <div class="model-card-label">Product Score Comparison</div>
+          <div class="example-box">
+            <div class="ex-item">
+              <div class="ex-score">2.1</div>
+              <div class="ex-name">Current choice</div>
+            </div>
+            <div class="ex-arrow">→</div>
+            <div class="ex-item better">
+              <div class="ex-score">4.4</div>
+              <div class="ex-name">Better alternative</div>
+            </div>
+          </div>
+          <div class="score-label" style="margin-top:12px; font-size:10px; color:rgba(245,241,232,.35);">
+            Similar price &middot; Comparable quality &middot; Higher score &middot; No extra searching
+          </div>
+        </div>
+
+        <!-- Personal score card -->
+        <div class="model-card">
+          <div class="model-card-label">Your Sustainability Score</div>
+          <div style="margin-bottom:8px;">
+            <div class="sc-value" style="font-size:28px; margin-bottom:6px;">3.8</div>
+            <div class="score-display" style="height:24px;">
+              <div class="score-block filled" style="height:24px;"></div>
+              <div class="score-block filled" style="height:20px;"></div>
+              <div class="score-block filled" style="height:22px;"></div>
+              <div class="score-block filled" style="height:16px;"></div>
+              <div class="score-block" style="height:12px;"></div>
+            </div>
+          </div>
+          <div class="score-label">Based on 14 decisions this month</div>
+        </div>
+
+        <!-- Reward card -->
+        <div class="model-card">
+          <div class="model-card-label">Reward Triggered</div>
+          <div class="reward-row">
+            <div class="reward-icon">&#9651;</div>
+            <div class="reward-text">
+              <strong>Better choice recognized.</strong><br/>
+              Discount applied. Sustainable decisions become financially worth repeating.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EVOLUTION ═══════════ -->
+<section id="evolution">
+  <div class="wrap">
+    <div class="eyebrow fade">Evolution</div>
+    <h2 class="fade">From Pilot to Private Infrastructure</h2>
+    <div class="divider fade"></div>
+
+    <div class="evolution-layout">
+      <div class="fade">
+        <p class="evo-body">
+          What began as a way to help shoppers save time and money became something larger: an AI system for measuring choices, incentives, behavior, and impact. The consumer pilot was the seed. The private impact platform became the harvest.
+        </p>
+        <blockquote class="evo-pull">
+          &ldquo;The real value was not the shopping interface. It was the intelligence layer underneath it.&rdquo;
+        </blockquote>
+        <p class="evo-body">
+          By 2021&ndash;2022, the most valuable part of Harvest UN was the infrastructure underneath the consumer model: the ability to score decisions, track behavior, attribute impact, and translate purchasing activity into measurable sustainability outcomes. That framework could work at a different scale entirely.
+        </p>
+        <p class="evo-body" style="margin-top:16px;">
+          Harvest UN transitioned from a public-facing consumer product to private institutional infrastructure &mdash; supporting impact measurement tied to SDGs and supplying decision intelligence to United Nations-aligned work. The public site came down. The work continued, privately, at institutional scale.
+        </p>
+        <p class="evo-body" style="margin-top:16px;">
+          Today, Harvest UN operates privately. Its work centers on AI-enabled impact measurement, behavioral data, sustainability scoring, and institutional decision support in partnership with the United Nations.
+        </p>
+      </div>
+
+      <div class="evo-milestones fade" style="transition-delay:.1s">
+        <div class="evo-item">
+          <div class="evo-year">2019</div>
+          <div>
+            <div class="evo-title">Company founded</div>
+            <p class="evo-detail">Amazon-linked AI pilot concept developed. Core scoring and recommendation architecture established.</p>
+          </div>
+        </div>
+        <div class="evo-item">
+          <div class="evo-year">2020</div>
+          <div>
+            <div class="evo-title">Platform architecture built</div>
+            <p class="evo-detail">Full AI stack developed: product scoring, behavioral tracking, personalized reward logic, and impact attribution.</p>
+          </div>
+        </div>
+        <div class="evo-item">
+          <div class="evo-year">2021</div>
+          <div>
+            <div class="evo-title">United Nations partnership</div>
+            <p class="evo-detail">Harvest UN established as a UN-partnered organization. Alignment with the Sustainable Development Goals framework.</p>
+          </div>
+        </div>
+        <div class="evo-item">
+          <div class="evo-year">2022</div>
+          <div>
+            <div class="evo-title">Pivot to institutional infrastructure</div>
+            <p class="evo-detail">Strategic shift from consumer product to private impact intelligence platform. Public access closed. Institutional and government-facing work begins.</p>
+          </div>
+        </div>
+        <div class="evo-item">
+          <div class="evo-year">Now</div>
+          <div>
+            <div class="evo-title">Private &amp; UN-aligned</div>
+            <p class="evo-detail">Operating privately. Focus on SDG-aligned evaluation, institutional decision support, and AI-enabled impact measurement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOUNDER ═══════════ -->
+<section id="founder">
+  <div class="wrap">
+    <div class="founder-layout">
+      <div class="founder-photo-wrap fade">
+        <img src="justin-degraff.png" alt="Justin DeGraff, Founder of Harvest UN"/>
+        <div class="founder-tag">
+          <span class="founder-tag-name">Justin DeGraff</span>
+          <span class="founder-tag-role">Founder &amp; CEO &mdash; Harvest UN</span>
+        </div>
+      </div>
+
+      <div class="founder-text">
+        <div class="eyebrow fade">Founder</div>
+        <h2 class="fade">Justin DeGraff</h2>
+        <div class="divider fade"></div>
+        <p class="founder-bio fade">
+          Justin DeGraff founded Harvest UN in 2019 to test a pragmatic idea: sustainability scales when better decisions are easier to see, easier to compare, and more rewarding to repeat. What began as a consumer-facing AI pilot evolved into private impact intelligence infrastructure connected to United Nations-aligned measurement work.
+        </p>
+        <blockquote class="founder-pull fade">
+          &ldquo;His work sits at the intersection of AI systems, sustainability, consumer behavior, venture building, and institutional impact measurement.&rdquo;
+        </blockquote>
+        <p class="founder-bio fade">
+          He built Harvest UN from the ground up &mdash; architecting the AI scoring systems, platform infrastructure, and institutional partnerships that define the company. Over five years, the work has moved from a public consumer hypothesis to private, proprietary infrastructure operating at institutional scale. The foundation is built.
+        </p>
+        <div class="founder-focus fade">
+          <span class="focus-tag">AI Systems</span>
+          <span class="focus-tag">Sustainability</span>
+          <span class="focus-tag">Consumer Behavior</span>
+          <span class="focus-tag">Impact Measurement</span>
+          <span class="focus-tag">Venture Building</span>
+          <span class="focus-tag">UN Partnerships</span>
+          <span class="focus-tag">SDG Evaluation</span>
+          <span class="focus-tag">Institutional Intelligence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <img src="harvest-un-logo.png" alt="Harvest UN"/>
+  <p class="footer-name">Founded in 2019 by Justin DeGraff</p>
+  <p class="footer-desc">United Nations&ndash;partnered AI and impact venture</p>
+  <p class="footer-copy">&copy; 2019&ndash;2026 Harvest UN. All rights reserved.</p>
+</footer>
+
+<script>
+  // Nav on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 30);
+  }, { passive: true });
+
+  // Mobile menu
+  document.getElementById('burger').addEventListener('click', () =>
+    document.getElementById('mobMenu').classList.add('open'));
+  document.getElementById('mobClose').addEventListener('click', closeMob);
+  function closeMob() { document.getElementById('mobMenu').classList.remove('open'); }
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade:not(.in)').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
